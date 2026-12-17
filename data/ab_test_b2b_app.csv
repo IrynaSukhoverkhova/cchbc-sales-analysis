@@ -1,4 +1,4 @@
-outlet_id,segment,oblast,macro_region,cooler_installed,group,order_channel,pre_period_orders_60d,test_period_orders_60d,avg_order_value_uah,volume_liters_60d,reordered_within_30d,app_active_days
+﻿outlet_id,segment,oblast,macro_region,cooler_installed,group,order_channel,pre_period_orders_60d,test_period_orders_60d,avg_order_value_uah,volume_liters_60d,reordered_within_30d,app_active_days
 B2B00001,Традиційна роздріб,Київська,Північ,Ні,Treatment,B2B-застосунок + бандл-промо,7,3,6625.0,584.7,0,29
 B2B00002,HoReCa,Кіровоградська,Центр,Ні,Treatment,B2B-застосунок + бандл-промо,5,9,7499.0,1752.7,1,32
 B2B00003,Традиційна роздріб,м. Київ,Північ,Ні,Treatment,B2B-застосунок + бандл-промо,3,5,4226.0,500.0,1,36

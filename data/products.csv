@@ -1,4 +1,4 @@
-sku_id,brand,flavour,category,pack_type,volume_l,units_per_case,product_name,list_price_case_2024_uah,cogs_case_2024_uah,launch_date,is_alcohol
+﻿sku_id,brand,flavour,category,pack_type,volume_l,units_per_case,product_name,list_price_case_2024_uah,cogs_case_2024_uah,launch_date,is_alcohol
 SKU100,Coca-Cola,Original,Газовані напої,PET,0.5,12,Coca-Cola Original 0.5л PET,190.08,95.67,2015-01-01,0
 SKU101,Coca-Cola,Original,Газовані напої,PET,1.0,12,Coca-Cola Original 1л PET,293.76,154.89,2015-01-01,0
 SKU102,Coca-Cola,Original,Газовані напої,PET,1.5,6,Coca-Cola Original 1.5л PET,190.08,98.52,2015-01-01,0

@@ -1,4 +1,4 @@
-outlet_id,oblast,outlet_type,group,cases_pre_4w,cases_test_4w,reordered_within_14d,promo_cost_uah
+﻿outlet_id,oblast,outlet_type,group,cases_pre_4w,cases_test_4w,reordered_within_14d,promo_cost_uah
 OUT00001,Полтавська,Магазин біля дому,treatment,18.4,13.9,1,389.0
 OUT00002,Львівська,Мінімаркет,treatment,24.6,24.5,1,686.0
 OUT00003,Дніпропетровська,Магазин біля дому,treatment,17.3,19.7,0,552.0

@@ -1,4 +1,4 @@
-promo_id,promo_name,brand,start_date,end_date,extra_discount_pct
+﻿promo_id,promo_name,brand,start_date,end_date,extra_discount_pct
 PR01,Літо з Coca-Cola,Coca-Cola,2024-06-01,2024-07-31,0.08
 PR02,Новорічна вантажівка,Coca-Cola,2024-12-01,2024-12-31,0.06
 PR03,Burn — 2+1 у HoReCa,Burn,2025-02-01,2025-03-15,0.12

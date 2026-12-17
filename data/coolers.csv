@@ -1,4 +1,4 @@
-cooler_id,placement,customer_id,outlet_type,oblast,macro_region,warehouse_id,model,install_date,removal_date,removal_reason,doors,capacity_l,purchase_cost_uah,install_cost_uah,electricity_kwh_month,depreciation_years
+﻿cooler_id,placement,customer_id,outlet_type,oblast,macro_region,warehouse_id,model,install_date,removal_date,removal_reason,doors,capacity_l,purchase_cost_uah,install_cost_uah,electricity_kwh_month,depreciation_years
 CL00001,Прямий клієнт,C0033,Сучасна роздріб (мережі),Дніпропетровська,Схід,WH05,Відкрита гірка 600 л,2021-09-27,,,0,600,84949.0,4245.0,320,7
 CL00002,Прямий клієнт,C0033,Сучасна роздріб (мережі),Дніпропетровська,Схід,WH05,Однодверний 400 л,2021-09-27,,,1,400,29571.0,4279.0,95,7
 CL00003,Прямий клієнт,C0033,Сучасна роздріб (мережі),Дніпропетровська,Схід,WH05,Відкрита гірка 600 л,2021-09-27,,,0,600,87820.0,4194.0,320,7

@@ -1,4 +1,4 @@
-customer_id,customer_name,channel,tier,city,oblast,macro_region,serving_warehouse,cooler_installed,credit_limit_uah,payment_terms_days,contract_start,contract_end,churn_reason
+﻿customer_id,customer_name,channel,tier,city,oblast,macro_region,serving_warehouse,cooler_installed,credit_limit_uah,payment_terms_days,contract_start,contract_end,churn_reason
 C0001,ТОВ «Київ Дистриб'юшн»,Непрямі дистриб'ютори,C,Київ,м. Київ,Північ,WH01,н/д,400000,21,2016-11-14,,
 C0002,ТОВ «Київ Логістик 2»,Непрямі дистриб'ютори,B,Київ,м. Київ,Північ,WH01,н/д,900000,14,2023-01-28,,
 C0003,ТОВ «Київ Оптторг 3»,Непрямі дистриб'ютори,A,Київ,м. Київ,Північ,WH01,н/д,2000000,14,2017-06-04,,
