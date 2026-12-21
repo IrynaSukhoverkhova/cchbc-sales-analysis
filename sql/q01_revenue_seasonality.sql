@@ -223,3 +223,46 @@ SELECT
 FROM totals
 WHERE brand_cases_before > 0
 ORDER BY start_date;
+
+-- ======================================================================
+-- А79. Частка бренду до, під час і після промоакції
+-- ======================================================================
+WITH windows AS (
+  SELECT
+    p.promo_id, p.promo_name, p.brand, w.period, w.d_from, w.d_to
+  FROM `cchbc_project.promos` AS p,
+  UNNEST([
+    STRUCT('1 до' AS period, DATE_SUB(p.start_date, INTERVAL 30 DAY) AS d_from, DATE_SUB(p.start_date, INTERVAL 1 DAY) AS d_to),
+    STRUCT('2 під час', p.start_date, p.end_date),
+    STRUCT('3 після', DATE_ADD(p.end_date, INTERVAL 1 DAY), DATE_ADD(p.end_date, INTERVAL 30 DAY))
+  ]) AS w
+),
+volumes AS (
+  SELECT
+    w.promo_id, w.promo_name, w.period,
+    SUM(IF(pr.brand = w.brand, o.volume_liters, 0)) AS brand_liters,
+    SUM(o.volume_liters) AS total_liters
+  FROM windows AS w
+  JOIN `cchbc_project.orders_clean` AS o
+    ON o.order_date BETWEEN w.d_from AND w.d_to
+  JOIN `cchbc_project.products` AS pr
+    ON pr.sku_id = o.sku_id
+  GROUP BY w.promo_id, w.promo_name, w.period
+),
+shares AS (
+  SELECT promo_id, promo_name, period, brand_liters / total_liters * 100 AS share_pct
+  FROM volumes
+)
+SELECT
+  promo_id,
+  promo_name,
+  ROUND(MAX(IF(period = '1 до', share_pct, NULL)), 2) AS share_before,
+  ROUND(MAX(IF(period = '2 під час', share_pct, NULL)), 2) AS share_during,
+  ROUND(MAX(IF(period = '3 після', share_pct, NULL)), 2) AS share_after,
+  ROUND(SAFE_DIVIDE(MAX(IF(period = '2 під час', share_pct, NULL)),
+                    MAX(IF(period = '1 до', share_pct, NULL))) * 100 - 100, 1) AS during_vs_before_pct,
+  ROUND(SAFE_DIVIDE(MAX(IF(period = '3 після', share_pct, NULL)),
+                    MAX(IF(period = '1 до', share_pct, NULL))) * 100 - 100, 1) AS after_vs_before_pct
+FROM shares
+GROUP BY promo_id, promo_name
+ORDER BY promo_id;

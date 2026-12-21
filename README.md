@@ -85,7 +85,7 @@
 
 1. Розпакувати `data/orders_raw.zip` і завантажити CSV з папки `data/` у BigQuery (датасет `cchbc_project`), див. [`data/README.md`](data/README.md).
 2. Виконати запит А9 з `sql/00_exploration_and_cleaning.sql`, щоб створити таблицю `orders_clean`.
-3. Виконувати запити з файлів `sql/q01…q19` — номери запитів (А10–А76) відповідають додатку А звіту.
+3. Виконувати запити з файлів `sql/q01…q19` — номери запитів (А10–А80) відповідають додатку А звіту.
 4. Або відкрити ноутбук `notebooks/b2b_sales_analysis.ipynb` (Jupyter чи Google Colab): він сам читає дані з папки `data/` або з GitHub. Потрібні бібліотеки: `pandas`, `numpy`, `scipy`, `matplotlib`.
 
 ## Автор

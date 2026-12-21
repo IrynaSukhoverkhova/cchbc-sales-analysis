@@ -82,3 +82,35 @@ FROM base AS b
 JOIN price_index AS p USING (year)
 GROUP BY b.year
 ORDER BY b.year;
+
+-- ======================================================================
+-- А80. Реакція обсягу на знижку за каналами (фіксовані ефекти)
+-- ======================================================================
+WITH base AS (
+  SELECT
+    channel,
+    customer_id,
+    sku_id,
+    FORMAT_DATE('%Y-%m', order_date) AS ym,
+    discount_pct,
+    LN(cases_ordered) AS lq
+  FROM `cchbc_project.orders_clean`
+  WHERE cases_ordered > 0
+    AND order_date NOT BETWEEN '2026-09-01' AND '2026-10-31'
+),
+demeaned AS (
+  SELECT
+    channel,
+    discount_pct,
+    discount_pct - AVG(discount_pct) OVER (PARTITION BY customer_id, sku_id, ym) AS d,
+    lq - AVG(lq) OVER (PARTITION BY customer_id, sku_id, ym) AS q
+  FROM base
+)
+SELECT
+  channel,
+  COUNT(*) AS lines,
+  ROUND(AVG(discount_pct) * 100, 1) AS avg_discount_pct,
+  ROUND(SUM(d * q) / SUM(d * d), 1) AS volume_effect_per_1pp_pct
+FROM demeaned
+GROUP BY channel
+ORDER BY avg_discount_pct DESC;
