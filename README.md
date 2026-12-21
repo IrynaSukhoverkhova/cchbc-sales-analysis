@@ -61,7 +61,7 @@
 
 Дослідження сирих даних і створення очищеної таблиці `orders_clean` - у файлі [`sql/00_exploration_and_cleaning.sql`](sql/00_exploration_and_cleaning.sql).
 
-**Python-версія** всіх 19 питань - у ноутбуці [`notebooks/b2b_sales_analysis.ipynb`](notebooks/b2b_sales_analysis.ipynb): знайомство з даними, очищення, зведена таблиця, 19 візуалізацій, статистичні тести (t-тест Велча, z-тест, Манн-Уітні, кореляція Пірсона, поправка Бонферроні, DiD). Результати збігаються з BigQuery.
+**Python-версія** всього звіту - у ноутбуці [`notebooks/b2b_sales_analysis.ipynb`](notebooks/b2b_sales_analysis.ipynb): той самий текст, що у звіті (дані, очищення, 19 питань, висновки й рекомендації), і Python-код до кожного розділу - зведена таблиця, графіки, статистичні тести (t-тест Велча, z-тест, Манн-Уітні, кореляція Пірсона, поправка Бонферроні, DiD). Результати збігаються з BigQuery. [Відкрити в Google Colab](https://colab.research.google.com/github/IrynaSukhoverkhova/cchbc-sales-analysis/blob/main/notebooks/b2b_sales_analysis.ipynb)
 
 ## Приклади візуалізацій
 
