@@ -92,8 +92,8 @@ indexed AS (
 SELECT
   CASE
     WHEN avg_temp_c < 0 THEN '1) нижче 0°'
-    WHEN avg_temp_c < 10 THEN '2) 0–10°'
-    WHEN avg_temp_c < 20 THEN '3) 10–20°'
+    WHEN avg_temp_c < 10 THEN '2) 0-10°'
+    WHEN avg_temp_c < 20 THEN '3) 10-20°'
     ELSE '4) 20° і вище'
   END AS temp_group,
   COUNT(*) AS n_rows,
@@ -133,8 +133,8 @@ indexed AS (
 SELECT
   CASE
     WHEN power_outage_hours = 0 THEN '1) 0 год'
-    WHEN power_outage_hours <= 20 THEN '2) 1–20 год'
-    WHEN power_outage_hours <= 60 THEN '3) 21–60 год'
+    WHEN power_outage_hours <= 20 THEN '2) 1-20 год'
+    WHEN power_outage_hours <= 60 THEN '3) 21-60 год'
     ELSE '4) понад 60 год'
   END AS outage_group,
   COUNT(*) AS n_rows,

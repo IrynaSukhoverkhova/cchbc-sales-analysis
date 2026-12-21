@@ -34,9 +34,9 @@ WITH orders AS (
 SELECT
   CASE
     WHEN cases <= 20 THEN '1) до 20 кейсів'
-    WHEN cases <= 50 THEN '2) 21–50'
-    WHEN cases <= 100 THEN '3) 51–100'
-    WHEN cases <= 300 THEN '4) 101–300'
+    WHEN cases <= 50 THEN '2) 21-50'
+    WHEN cases <= 100 THEN '3) 51-100'
+    WHEN cases <= 300 THEN '4) 101-300'
     ELSE '5) понад 300'
   END AS order_size,
   COUNT(*) AS n_orders,
