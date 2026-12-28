@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Аналіз B2B-продажів ботлера напоїв в Україні (2024-2026)</title>
+<meta name="description" content="Інтерактивна презентація дослідження B2B-продажів ботлера безалкогольних напоїв в Україні за 2024-2026 роки на синтетичних даних. Фінальний проєкт курсу «Аналітик даних + AI», Ірина Суховерхова.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fa,#0d1626);--card:light-dark(#ffffff,#15213a);--ink:light-dark(#1f2430,#e8ecf3);--mut:light-dark(#5d6575,#9aa6ba);--main:light-dark(#0f3460,#8fb6e8);--light:light-dark(#7da7d9,#4f78ab);--base:light-dark(#c3cad3,#46536b);--warn:#e4685a;--line:light-dark(#e3e7ec,#25324b);--band:light-dark(#eceef1,#1b2943)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,Arial,sans-serif;font-weight:700;margin:0;line-height:1.08}
+h2{font-size:clamp(22px,2.6vw,40px);max-width:30ch}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vh,48px) max(5vw,calc((100% - 1280px)/2)) 84px;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(12px,2.4vh,28px)}
+.k{font-size:14px;color:var(--mut)}
+.lead{font-size:clamp(15px,1.25vw,19px);color:var(--mut);max-width:70ch}
+.row{display:grid;gap:clamp(14px,2vw,28px);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.card{background:var(--card);border-radius:14px;padding:clamp(14px,1.8vw,24px)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.tog{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tog button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.tog button.on{background:var(--main);color:var(--bg);border-color:var(--main)}
+.tog button:focus-visible,.nav button:focus-visible,input:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.big div{background:var(--card);border-radius:14px;padding:14px 16px}
+.big b{display:block;font:700 clamp(26px,3vw,44px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--main)}
+.big b.w{color:var(--warn)}
+.big span{font-size:14px;color:var(--mut)}
+ul.pts{margin:0;padding-left:18px;display:grid;gap:8px;font-size:clamp(14px,1.1vw,17px)}
+ul.pts b{color:var(--main)}
+.hb{display:grid;gap:7px}
+.tog+div>.hb:first-child,.tog+.hb{margin-top:40px}
+.hb .r{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr);gap:10px;align-items:center;font-size:clamp(13px,1vw,15px)}
+.hb .t{position:relative;height:clamp(22px,3vh,30px)}
+.hb .b{position:absolute;top:0;height:100%;border-radius:3px;transition:width .4s,left .4s}
+.hb .v{position:absolute;top:0;line-height:clamp(22px,3vh,30px);font-size:13px;white-space:nowrap;transition:left .4s}
+.hb .ax{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.vb{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,18px);height:clamp(220px,40vh,400px);border-bottom:1px solid var(--mut);padding-top:34px}
+.vb .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.vb .g{display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center;height:100%}
+.vb .bar{width:min(46px,42%);border-radius:4px 4px 0 0;transition:height .4s;position:relative}
+.vb .bar i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;white-space:nowrap;padding-bottom:2px}
+.vl{display:flex;gap:clamp(6px,1.2vw,18px);font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.vl span{flex:1}
+svg.ch{width:100%;display:block;overflow:visible;height:clamp(240px,44vh,440px)}
+svg text{font:12px Inter,Arial,sans-serif;fill:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s;z-index:9}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:linear-gradient(transparent,var(--bg) 40%)}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.nav span{font-size:14px;color:var(--mut);min-width:64px;text-align:center}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--warn);transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--warn);height:32px}
+.sl{display:grid;gap:4px;font-size:14px;margin-bottom:10px}
+.sl b{color:var(--main)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--main);color:var(--bg);text-align:left;font-weight:600;padding:7px 9px}
+td{padding:7px 9px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.sim{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.9fr);gap:clamp(14px,2vw,24px);align-items:start}
+.simc{display:grid;gap:4px}
+.grp{border-top:1px solid var(--line);padding-top:8px}
+.grp:first-child{border-top:0;padding-top:0}
+.grp h3{font-size:15px;color:var(--main);margin-bottom:6px}
+.simc .sl{margin-bottom:4px}
+.simc input[type=range]{height:26px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:1px;accent-color:var(--main)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.kp div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kp b{display:block;font:700 clamp(20px,2vw,28px)/1.1 "Inter Tight",Inter,sans-serif;color:var(--main)}
+.kp span{font-size:12px;color:var(--mut);display:block}
+.kp em{font-style:normal;font-size:12px;font-weight:600}
+.up{color:#2e8b57}.dn{color:var(--warn)}
+.xb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:38px;font-size:13px}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.lim h3{font-size:16px;color:var(--main);margin-bottom:6px}
+.lim p{font-size:14px;color:var(--mut);line-height:1.45}
+.wt td,.wt th{font-size:13px;padding:6px 8px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr)}.vb{height:220px}svg.ch{height:260px}}
+</style>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<section class="s" style="background:var(--main);color:#f2f5fa;justify-content:center">
+<p class="k" style="color:#b9cbe4">Фінальний проєкт курсу «Аналітик даних + AI» · Ірина Суховерхова</p>
+<h1 style="font-size:clamp(34px,5.2vw,78px);max-width:22ch">Аналіз B2B-продажів ботлера напоїв в Україні</h1>
+<p style="font-size:clamp(17px,1.6vw,24px);color:#d4e0f1;max-width:52ch">2024-2026 · Де компанія втрачає виручку й маржу і що масштабувати у 2027 році</p>
+<div class="big" style="margin-top:12px">
+<div style="background:#1b4677"><b style="color:#fff">254 673</b><span style="color:#b9cbe4">рядки замовлень</span></div>
+<div style="background:#1b4677"><b style="color:#fff">36</b><span style="color:#b9cbe4">місяців даних</span></div>
+<div style="background:#1b4677"><b style="color:#fff">19</b><span style="color:#b9cbe4">бізнес-питань</span></div>
+<div style="background:#1b4677"><b style="color:#fff">13</b><span style="color:#b9cbe4">таблиць у BigQuery</span></div>
+</div>
+<p style="font-size:13px;color:#b9cbe4">Дані синтетичні: бренди й міста реальні, клієнти, обсяги та результати вигадані. Це не дані Coca-Cola HBC Україна. Гортайте стрілками ← → або кнопками внизу.</p>
+</section>
+
+<section class="s">
+<h2>Від сирих даних до 19 відповідей: BigQuery, очищення, Python</h2>
+<div class="row">
+<div class="card"><h3 style="font-size:18px;margin-bottom:10px">Що виправлено в orders_raw</h3><div class="hb" id="clean"></div><p class="note">Після очищення - 253 774 рядки без пропусків у ключових полях (таблиця orders_clean).</p></div>
+<div class="card"><h3 style="font-size:18px;margin-bottom:10px">Підхід</h3><ul class="pts">
+<li><b>Дані:</b> замовлення, клієнти, SKU, склади, план, залишки, завод, холодильники, погода, 2 A/B-тести</li>
+<li><b>SQL:</b> CTE, віконні функції, ROLLUP, UNNEST - 77 запитів</li>
+<li><b>Аналіз:</b> ABC/XYZ, RFM, A/B-тести, DiD, фіксовані ефекти, сезонний прогноз</li>
+<li><b>Python:</b> ноутбук з тими самими 19 питаннями та статистичними тестами</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 1 · Виручка й сезонність</p>
+<h2>Виручка +32% за два роки, а обсяг майже не змінився: ріст дали ціни й новинки</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t1m"><button class="on" data-v="rev">Виручка</button><button data-v="mar">Валова маржа</button><button data-v="promo">Після акцій</button></div>
+<div class="tog" id="t1y"><button class="on" data-v="2024">2024</button><button class="on" data-v="2025">2025</button><button class="on" data-v="2026">2026</button></div>
+<svg class="ch" id="c1"></svg><div id="c1p" hidden><div class="hb"></div><p class="note">Частка бренду в обсязі компанії за 30 днів після акції порівняно з 30 днями до неї. * Після Zero Sugar стартувала «Літо з Coca-Cola», після JD - атака на завод.</p></div><p class="note" id="n1">Сіра смуга - вересень-жовтень: збій постачання 2025 року та атака на завод 2026 року.</p></div>
+<div class="big" style="grid-template-columns:1fr"><div><b>3 707 млн</b><span>виручка 2026 року (2 803 у 2024)</span></div><div><b>108,7 млн л</b><span>обсяг 2026 року (106,1 у 2024)</span></div><div><b>31,0%</b><span>валова маржа 2026 (28,8% у 2024)</span></div></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 2 · Канали й регіони</p>
+<h2>Маржа падає з віддаленням від хабу: Північ 34,2%, Схід 26,8%</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t2"><button class="on" data-v="heat">Маржа: регіон × канал</button><button data-v="reg">Регіони</button><button data-v="ch">Канали</button></div><div id="c2"></div></div>
+<div class="card"><ul class="pts"><li><b>74% виручки</b> - непрямі дистриб'ютори, ще 22% - мережі</li><li><b>Мережі</b> мають найнижчу маржу серед каналів через найбільшу знижку</li><li><b>Північ</b> найдешевша в логістиці: 15 грн на кейс проти 37 на Сході</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 3 · Бренди та категорії</p>
+<h2>Ростуть енергетики, чай і новинки; класичні газовані втрачають 4,1 млн л</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t3"><button class="on" data-v="b">Бренди</button><button data-v="c">Категорії</button></div><div class="hb" id="c3"></div><p class="note">Зміна обсягу 2026 року до 2025-го, млн л. Наведіть на рядок, щоб побачити деталі.</p></div>
+<div class="card"><ul class="pts"><li><b>Monster і FuzeTea</b> дали найбільший приріст у літрах</li><li><b>Coca-Cola, Fanta, Sprite</b> - дві третини обсягу, і вони падають</li><li>Порівнюємо <b>літри, а не гривні</b>, бо виручку щороку піднімає прайс</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 4 · ABC-аналіз (і питання 18 - за прибутком)</p>
+<h2>23 SKU з 42 дають 78% виручки, але за прибутком 8 SKU змінюють клас</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t4"><button class="on" data-v="1">За виручкою</button><button data-v="2">За валовим прибутком</button></div><svg class="ch" id="c4"></svg><div class="leg"><span><i style="background:var(--main)"></i>Клас A</span><span><i style="background:var(--light)"></i>Клас B</span><span><i style="background:var(--base)"></i>Клас C</span></div></div>
+<div class="card"><div id="c4s"></div><p class="note" style="margin-top:12px">Наведіть на стовпчик, щоб побачити SKU. Соки Tetra опускаються за прибутком, малі банки піднімаються.</p></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 5 · План продажів і RFM</p>
+<h2>План 2026 року виконано на 94,4%, і жоден канал його не виконав</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t5"><button class="on" data-v="ch">Канали</button><button data-v="cat">Категорії</button></div><div class="hb" id="c5"></div></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:8px">RFM-сегменти, 2026</h3><table><tr><th>Сегмент</th><th class="n">Клієнтів</th><th class="n">Виручка</th></tr>
+<tr><td>Ключові</td><td class="n">97</td><td class="n">95,9%</td></tr><tr><td style="color:var(--warn);font-weight:600">Під загрозою</td><td class="n">16</td><td class="n">2,0%</td></tr><tr><td>Дрібні активні</td><td class="n">94</td><td class="n">1,0%</td></tr><tr><td>Великі, рідкісні</td><td class="n">19</td><td class="n">0,6%</td></tr><tr><td>Втрачені</td><td class="n">24</td><td class="n">0,5%</td></tr></table>
+<p class="note">«Під загрозою» - і обидві нові мережі 2026 року, що не замовляють з кінця жовтня.</p></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 6 · Рівень сервісу складів</p>
+<h2>Склади поставляють 95% кейсів, але вчасно і повністю - лише 42% замовлень</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t6p"><button class="on" data-v="0">Звичайний період</button><button data-v="1">Атака (вер-жовт 2026)</button><button data-v="2">Відновлення (лист-груд)</button></div>
+<div class="tog" id="t6m"><button class="on" data-v="otif">OTIF</button><button data-v="fill">Fill rate</button><button data-v="why">Причини збоїв</button></div><div class="hb" id="c6"></div><div class="leg" id="l6" hidden><span><i style="background:var(--warn)"></i>Лише неповна поставка (запаси)</span><span><i style="background:var(--light)"></i>Лише запізнення (транспорт)</span><span><i style="background:var(--main)"></i>Обидві причини</span></div></div>
+<div class="big" style="grid-template-columns:1fr"><div><b id="k6a">41,8%</b><span id="s6a">OTIF усіх складів</span></div><div><b id="k6b">95,3%</b><span id="s6b">fill rate усіх складів</span></div><div><span id="s6c">OTIF рахується за замовленнями: у замовленні 8-9 позицій, і досить однієї неповної.</span></div></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 7 · Кризи постачання</p>
+<h2>Атака на завод коштувала ~143 млн грн недопоставленої виручки - у 40 разів більше за збій 2025 року</h2>
+<div class="row">
+<div class="card"><svg class="ch" id="c7"></svg><div class="leg"><span><i style="background:var(--base)"></i>2025</span><span><i style="background:var(--main)"></i>2026</span></div><p class="note">Частка недопоставленого попиту за місяцями, %.</p></div>
+<div class="big" style="grid-template-columns:1fr"><div><b class="w">142,7 млн</b><span>втрати від атаки понад норму (вер-груд 2026)</span></div><div><b>316 тис. кейсів</b><span>≈ 93,5 млн грн закрили залишки складів - їх вистачило на 3 тижні</span></div><div><b class="w">5 клієнтів</b><span>пішли до конкурентів (2,68 млн грн на рік)</span></div></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 8 · Зовнішні чинники</p>
+<h2>Температура - головний чинник продажів: +3,1 пункта індексу обсягу на 1 °C</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t8"><button class="on" data-v="t">Температура</button><button data-v="o">Відключення світла (зима)</button><button data-v="d">Знижки без сезону</button></div><div id="c8"></div></div>
+<div class="card"><ul class="pts" id="c8t"></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 9 · A/B-тести</p>
+<h2>B2B-застосунок працює, а промо «10+1» не окупається</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t9"><button class="on" data-v="app">B2B-застосунок</button><button data-v="promo">Промо «10+1»</button></div><div id="c9"></div></div>
+<div class="card"><ul class="pts" id="c9t"></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 10 · Холодильники</p>
+<h2>Лише 44% прибутку через холодильник додаткові: реальна окупність - 23 місяці, а не 9</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t10"><button class="on" data-v="f">На всьому прибутку</button><button data-v="d">Лише на додатковому (DiD)</button></div><div id="c10"></div><p class="note">Окупність, місяців. Пунктир - строк служби 84 місяці.</p></div>
+<div class="card"><ul class="pts"><li><b>DiD (різниця різниць):</b> 38 клієнтів з новим холодильником проти клієнтів без нього, 6 місяців до і після</li><li><b>HoReCa</b> окупає холодильник за 13 місяців</li><li><b>Традиційна роздріб</b> не окупає його за 84 місяці служби</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 11 · Логістика</p>
+<h2>Кожні 100 км від хабу додають ~4,5 грн на кейс; логістика - 9,8% виручки</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t11"><button class="on" data-v="w">За складами</button><button data-v="s">За розміром замовлення</button></div><div id="c11"></div></div>
+<div class="card"><ul class="pts"><li><b>r = 0,94:</b> відстань від Великої Димерки майже повністю пояснює вартість</li><li><b>Харків</b> найдорожчий (38,5 грн/кейс) через прифронтові ризики</li><li>Замовлення <b>до 20 кейсів</b> у півтора раза дорожчі на кейс, ніж понад 300</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 12 · Еластичність</p>
+<h2>Знижка на 1 п.п. збільшує обсяг лише на 1,9%, а не на 28,7%, як здається</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t12"><button class="on" data-v="all">Загалом</button><button data-v="ch">За каналами</button></div><div class="hb" id="c12"></div><p class="note" id="n12">Зміна обсягу рядка замовлення при знижці на 1 п.п. більшій. Фіксовані ефекти: порівнюємо той самий рядок «клієнт × SKU» при різних знижках.</p></div>
+<div class="card"><ul class="pts"><li><b>Наївна оцінка</b> змішує знижку з розміром клієнта і сезоном</li><li>Кожен п.п. знижки зменшує <b>валовий прибуток на ~2%</b></li><li>Підвищувати прайс вигідніше, ніж давати <b>загальні знижки</b></li><li>Дистриб'ютори й мережі мають знижку <b>вчетверо глибшу</b>, ніж традиційна роздріб, а реагують на неї так само</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 13 · Новинки</p>
+<h2>Новинки дали ~60% приросту виручки і не «з'їли» старі SKU</h2>
+<div class="row">
+<div class="card"><div class="tog" id="t13"><button class="on" data-v="0">Енергетики</button><button data-v="1">Чай</button></div><div id="c13"></div><div class="leg"><span><i style="background:var(--base)"></i>Старі SKU</span><span><i style="background:var(--main)"></i>Нові SKU</span></div><p class="note">Обсяг за січень-серпень, млн л.</p></div>
+<div class="card"><ul class="pts"><li><b>Monster Ultra Zero</b> - 235 млн грн у 2026 році, найбільша новинка</li><li>Старі SKU в категоріях новинок <b>теж ростуть</b>: канібалізації немає</li><li><b>Costa Coffee</b> - найнижча маржа (24%) через стартові промо</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 14 · XYZ-аналіз</p>
+<h2>Без сезонності попит стабільний: лише 2 SKU з 42 лишаються в групі Z</h2>
+<div class="row">
+<div class="card"><svg class="ch" id="c14"></svg><div class="leg"><span><i style="background:var(--base)"></i>CV із сезонністю</span><span><i style="background:var(--main)"></i>CV без сезонності</span></div></div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:8px">Матриця ABC × XYZ, SKU</h3><table><tr><th></th><th class="n">X</th><th class="n">Y</th><th class="n">Z</th></tr><tr><td>A</td><td class="n">6</td><td class="n">16</td><td class="n" style="color:var(--warn);font-weight:600">1</td></tr><tr><td>B</td><td class="n">3</td><td class="n">9</td><td class="n">0</td></tr><tr><td>C</td><td class="n">2</td><td class="n">4</td><td class="n">1</td></tr></table><p class="note">AZ - Monster Energy 0,5 л: потрібні вищий страховий запас і ручний контроль. CZ - Costa Coffee Latte.</p></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 15 · Потужність заводу</p>
+<h2>Лінія банок - вузьке місце: улітку 2026 року вона працювала на 96,5%</h2>
+<div class="row">
+<div class="card"><div class="sl"><label for="g15">Зростання літнього попиту на банки у 2027 році: <b id="g15v">10%</b></label><input type="range" id="g15" min="0" max="30" step="1" value="10"></div><div id="c15"></div></div>
+<div class="big" style="grid-template-columns:1fr"><div><b class="w" id="k15">108,6 тис.</b><span>кейсів бракуватиме влітку 2027 року</span></div><div><b>~440 тис.</b><span>кейсів вільної потужності CAN навесні: банки можна виробити наперед</span></div><div><span>У 2026 році попит на банки зріс на 21%: це верхній сценарій.</span></div></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 16 · Прогноз</p>
+<h2>Без підвищення прайсу виручка I кварталу 2027 року - ~551 млн грн</h2>
+<div class="row">
+<div class="card"><div class="sl"><label for="p16">Підвищення прайсу у 2027 році: <b id="p16v">7%</b></label><input type="range" id="p16" min="0" max="12" step="1" value="7"></div><svg class="ch" id="c16"></svg></div>
+<div class="big" style="grid-template-columns:1fr"><div><b id="k16">589,3 млн</b><span>прогноз виручки I кварталу 2027 року</span></div><div><b>16,1 млн л</b><span>прогноз обсягу (16,4 у I кварталі 2026)</span></div><div><span>Метод перевірено на листопаді-грудні 2026: похибка обсягу +2,5% і −0,6%.</span></div></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 17 · Клієнтська база</p>
+<h2>2026 рік закінчився з −42,9 млн грн по клієнтській базі: пішли великі клієнти</h2>
+<div class="row">
+<div class="card"><div id="c17"></div><div class="leg"><span><i style="background:var(--main)"></i>Прийшли: виручка за перші 12 міс.</span><span><i style="background:var(--warn)"></i>Пішли: виручка за останні 12 міс.</span></div></div>
+<div class="card"><ul class="pts"><li>Кількість клієнтів стабільна (~230), <b>відтік 2-6%</b> на рік</li><li>Важить не кількість, а <b>розмір</b>: три великі клієнти - 94% втраченої виручки</li><li>Обидві нові мережі 2026 року <b>не замовляють з жовтня</b>: реальний баланс може сягнути ~−105 млн</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 18 · Прибутковість категорій</p>
+<h2>Соки втрачають маржу на собівартості, вода - на логістиці</h2>
+<div class="row">
+<div class="card"><div id="c18"></div><div class="leg"><span><i style="background:var(--base)"></i>Собівартість</span><span><i style="background:var(--warn)"></i>Логістика</span><span><i style="background:var(--main)"></i>Валова маржа</span></div><p class="note">Частка чистої виручки 2026 року, %.</p></div>
+<div class="card"><ul class="pts"><li><b>Соки:</b> собівартість - 72% виручки, маржа 21,5%</li><li><b>Вода:</b> логістика - 24% виручки; літр приносить 13 грн проти 87 грн в енергетиках</li><li><b>Малі банки</b> - найприбутковіші формати, до 40% маржі</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Питання 19 · Відтермінування оплати</p>
+<h2>Відтермінування оплати коштує ~58 млн грн на рік; найдорожче - мережі</h2>
+<div class="row">
+<div class="card"><div class="sl"><label for="r19">Вартість грошей: <b id="r19v">20%</b> річних</label><input type="range" id="r19" min="10" max="30" step="1" value="20"></div>
+<div class="tog" id="t19"><button data-v="999">Без обмеження</button><button data-v="45">Не більше 45 днів</button><button class="on" data-v="30">Не більше 30 днів</button></div><div class="hb" id="c19"></div></div>
+<div class="big" style="grid-template-columns:1fr"><div><b id="k19a">58,1 млн</b><span>вартість відтермінування на рік</span></div><div><b class="w" id="k19b">9,5 млн</b><span>економія від обмеження</span></div><div><span>Мережі платять через 46 днів: їхня маржа після вартості грошей - 27,7%, найнижча в компанії.</span></div></div>
+</div>
+</section>
+
+<section class="s" id="sim">
+<p class="k">Симулятор 2027 · усі важелі разом</p>
+<h2>Що буде з прибутком у 2027 році: змініть важелі й подивіться на ефект</h2>
+<div class="tog" id="tsp"><button class="on" data-v="none">Нічого не робити</button><button data-v="stress">Стрес-сценарій</button><button data-v="plan">Рекомендації звіту</button><span class="k" id="simtag" style="align-self:center;margin-left:6px"></span></div>
+<div class="sim">
+<div class="card simc">
+<div class="grp"><h3>Ціна і знижки</h3>
+<div class="sl"><label for="sp">Зміна прайсу: <b id="spv">0%</b></label><input type="range" id="sp" min="-5" max="15" step="1" value="0"></div>
+<div class="sl"><label for="se">Реакція обсягу на прайс: <b id="sev">0,0</b></label><input type="range" id="se" min="0" max="2" step="0.1" value="0"><span class="note" style="margin:0">0 - ринок теж підвищує ціни; −1,9 - як на знижки (питання 12)</span></div>
+<div class="sl"><label for="sd">Зміна знижки (база 11,5%): <b id="sdv">0 п.п.</b></label><input type="range" id="sd" min="-4" max="4" step="0.5" value="0"></div></div>
+<div class="grp"><h3>Витрати</h3>
+<div class="sl"><label for="sc">Ріст собівартості кейса: <b id="scv">+11%</b></label><input type="range" id="sc" min="0" max="20" step="1" value="11"></div>
+<div class="sl"><label for="sl">Ріст логістики кейса: <b id="slv">+8%</b></label><input type="range" id="sl" min="-10" max="30" step="1" value="8"></div></div>
+<div class="grp"><h3>Лінія CAN улітку</h3>
+<div class="sl"><label for="sg">Ріст попиту на банки: <b id="sgv">+10%</b></label><input type="range" id="sg" min="0" max="30" step="1" value="10"></div>
+<div class="sl"><label for="sb">Банки, вироблені навесні наперед: <b id="sbv">0 тис. кейсів</b></label><input type="range" id="sb" min="0" max="440" step="10" value="0"></div></div>
+<div class="grp"><h3>Гроші й клієнти</h3>
+<div class="sl"><label for="sk">Ліміт відтермінування оплати: <b id="skv">без обмеження</b></label><input type="range" id="sk" min="15" max="60" step="1" value="60"></div>
+<div class="sl"><label for="sr">Вартість грошей: <b id="srv">20%</b> річних</label><input type="range" id="sr" min="10" max="30" step="1" value="20"></div>
+<label class="chk"><input type="checkbox" id="sn"> Утримати мережі «Смачна Хата» (2) і «Покупка» (3): 61,6 млн грн виручки 2026 року</label></div>
+</div>
+<div>
+<div class="kp" id="kp"></div>
+<div class="card" style="margin-top:12px">
+<div class="tog" id="tsv"><button class="on" data-v="wf">Міст прибутку</button><button data-v="wh">Склади</button><button data-v="can">Лінія CAN</button></div>
+<div id="simout"></div>
+<p class="note" id="simnote"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="xb" id="sxreset">Скинути</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<p class="k">Методологія · що варто сказати комісії до запитань</p>
+<h2>Припущення та обмеження: де висновки надійні, а де це гіпотеза</h2>
+<div class="lim">
+<div class="card"><h3>Синтетичні дані</h3><p>Бренди, міста й дата атаки на завод (03.09.2026) реальні. Клієнти, обсяги, масштаб пошкоджень і тривалість зупинки заводу - припущення сценарію.</p></div>
+<div class="card"><h3>Еластичність до прайсу</h3><p>Прайс підвищували для всіх SKU одночасно, контрольної групи немає. Еластичність −1,9 виміряна для знижок; для прайсу це гіпотеза, і даних про ціни конкурентів немає.</p></div>
+<div class="card"><h3>Вартість грошей 20%</h3><p>Умовна ставка, близька до бізнес-кредиту в гривні. Даних про фактичні оплати й дебіторську заборгованість немає; за іншої ставки результат змінюється пропорційно.</p></div>
+<div class="card"><h3>Мала вибірка DiD</h3><p>Ефект холодильників оцінено на 19 клієнтах у кожному каналі. Для нових брендів ефект промо може бути завищений через їхній власний тренд.</p></div>
+<div class="card"><h3>Прогноз 2027</h3><p>Сезонний прогноз з трендом обсягу −1,55% (січень-серпень 2026 до 2025). Не враховує нових запусків, атак і відключень світла; його треба оновлювати щомісяця.</p></div>
+<div class="card"><h3>Припущення симулятора</h3><p>Собівартість +11% і логістика +8% на рік (питання 11). Втрачений кейс CAN: 528 грн виручки і 175 грн валового прибутку. Маржа складів у таблиці - середнє за 2024-2026 роки.</p></div>
+</div>
+<p class="note">p-value в BigQuery пораховано за нормальним наближенням; при вибірках у сотні й тисячі спостережень похибка незначна. Кожне число в презентації можна відтворити запитами А0-А80 у репозиторії GitHub.</p>
+</section>
+
+<section class="s" style="background:var(--main);color:#f2f5fa">
+<h2 style="color:#fff;max-width:none">Висновки та рекомендації на 2027 рік</h2>
+<div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><ul class="pts" style="color:#e2e9f4">
+<li>Ріст дали <b style="color:#fff">ціни й новинки</b>, а не обсяг</li>
+<li>Маржа тримається на <b style="color:#fff">підвищенні прайсу</b></li>
+<li><b style="color:#fff">Логістика</b> визначає маржу регіонів</li>
+<li>Атака на завод: <b style="color:#fff">~143 млн грн</b> недопоставки</li>
+<li>Знижки збільшують обсяг, але <b style="color:#fff">не окупаються</b></li>
+<li><b style="color:#fff">B2B-застосунок</b> працює: +12% замовлень</li>
+<li>Холодильники окупаються <b style="color:#fff">за 23 міс.</b>, а не за 9</li>
+<li>Лінія CAN - <b style="color:#fff">вузьке місце</b> заводу</li></ul></div>
+<div class="card" style="background:#1b4677"><h3 style="font-size:18px;color:#fff;margin-bottom:10px">Що робити</h3><ol style="margin:0;padding-left:20px;display:grid;gap:7px;color:#e2e9f4;font-size:clamp(14px,1.1vw,17px)">
+<li>Підняти прайс на ~7% і скоротити загальні знижки</li><li>Масштабувати B2B-застосунок</li><li>Виробляти банки навесні наперед, розширювати лінію CAN</li><li>Страховий запас для SKU AX і AZ</li><li>Холодильники - насамперед у HoReCa</li><li>Key account management для дистриб'юторів і мереж</li><li>Відтермінування оплати не більше 30 днів</li></ol></div>
+</div>
+<p style="font-size:14px;color:#b9cbe4">SQL, Python-ноутбук, дані та повний звіт: <a style="color:#fff" href="https://github.com/IrynaSukhoverkhova/cchbc-sales-analysis">github.com/IrynaSukhoverkhova/cchbc-sales-analysis</a> · Інтерактивний дашборд: <a style="color:#fff" href="https://public.tableau.com/app/profile/iryna.sukhoverkhova/viz/B2B-2024-2026/B2B-2024-2026">Tableau Public</a></p>
+</section>
+
+</main>
+<nav class="nav"><button id="prev" aria-label="Попередній слайд">←</button><span id="cnt">1 / 24</span><button id="next" aria-label="Наступний слайд">→</button></nav>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const cs=getComputedStyle(document.documentElement);
+const C=n=>cs.getPropertyValue('--'+n).trim();
+const f=(v,d=1,s)=>(s&&v>0?'+':'')+v.toFixed(d).replace('.',',').replace('-','−');
+const tip=document.getElementById('tip');
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hide=()=>tip.style.opacity=0;
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');t?show(e,t.dataset.tip):hide()});
+function tog(id,cb){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(el.dataset.multi){b.classList.toggle('on')}else{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}cb()});return()=>el.dataset.multi?[...el.querySelectorAll('.on')].map(b=>b.dataset.v):el.querySelector('.on').dataset.v}
+function hbars(el,rows,o={}){const vals=rows.map(r=>r.v);const lo=Math.min(0,o.min??Math.min(...vals)),hi=Math.max(0,o.max??Math.max(...vals));const span=(hi-lo)*1.18||1,z=(-lo)/span*100+(lo<0?6:0);const sc=v=>Math.abs(v)/span*100;
+el.innerHTML=rows.map(r=>{const w=sc(r.v),l=r.v>=0?z:z-w;const vl=r.v>=0?l+w+1:l-1;return`<div class="r" data-tip="${r.tip||r.l+': '+r.t}"><span>${r.l}</span><div class="t">${lo<0?`<span class="ax" style="left:${z}%"></span>`:''}${o.ref!=null?`<span class="ax" style="left:${o.ref/span*100}%;background:var(--warn)"></span>`:''}<span class="b" style="left:${l}%;width:${w}%;background:${r.c||C('main')}"></span><span class="v" style="left:${vl}%;${r.v<0?'transform:translateX(-100%)':''}">${r.t}</span></div></div>`}).join('')}
+function vbars(el,cols,max,o={}){el.innerHTML=`<div class="vb">${cols.map(c=>`<div class="c"><div class="g">${c.bars.map(b=>`<div class="bar" data-tip="${b.tip||''}" style="height:${b.v/max*100}%;background:${b.c};${b.hatch?'background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(15,52,96,.45) 6px 8px)':''}"><i>${b.t}</i></div>`).join('')}</div></div>`).join('')}</div>${o.line!=null?'':''}<div class="vl">${cols.map(c=>`<span>${c.l}</span>`).join('')}</div>`;if(o.line!=null){const vb=el.querySelector('.vb');vb.style.position='relative';vb.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:0;right:0;bottom:${o.line/max*(vb.clientHeight-34)}px;border-top:2px dashed var(--warn)"></div><span style="position:absolute;left:0;bottom:${o.line/max*(vb.clientHeight-34)+4}px;font-size:12px;color:var(--warn);background:var(--card);padding:0 4px">${o.lineLabel}</span>`)}}
+function lineChart(svg,series,labels,o){const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight||260,L=40,R=16,T=10,B=26,n=labels.length;const x=i=>L+i*(W-L-R)/(n-1),y=v=>T+(1-(v-o.min)/(o.max-o.min))*(H-T-B);let s='';(o.bands||[]).forEach(([a,b,t])=>{s+=`<rect x="${x(a)-6}" y="${T}" width="${x(b)-x(a)+12}" height="${H-T-B}" fill="${C('band')}"/>`;if(t)s+=`<text x="${(x(a)+x(b))/2}" y="${T+14}" text-anchor="middle">${t}</text>`});o.ticks.forEach(t=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${C('line')}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`});labels.forEach((l,i)=>{if(l)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${l}</text>`});series.forEach(se=>{const pts=se.pts.map((v,i)=>v==null?null:[x(i+(se.off||0)),y(v),v,i]).filter(Boolean);s+=`<polyline fill="none" stroke="${se.c}" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="6 4"':''} points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${se.c}"/><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="transparent" data-tip="${se.name}, ${se.tl?se.tl(p[3]):labels[p[3]]}: ${f(p[2])}${o.unit}"/>`})});svg.innerHTML=s};const ro=new ResizeObserver(draw);ro.observe(svg);draw();return draw}
+
+// slide 2
+hbars(document.getElementById('clean'),[['Назви каналів',2405],['Знижки',2405],['Коди SKU',1202],['Повні дублікати',899],['Статуси доставки',721],["Від'ємні обсяги",481],['Обсяги ×100',121]].map(([l,v])=>({l,v,t:v.toLocaleString('uk-UA'),c:C('main')})));
+
+// Q1
+const MON=[["2024-01",150.4,29.0],["2024-02",139.5,29.2],["2024-03",161.9,29.4],["2024-04",222.4,29.5],["2024-05",274.4,29.6],["2024-06",278.0,27.5],["2024-07",314.3,27.2],["2024-08",319.8,29.3],["2024-09",276.0,29.5],["2024-10",261.7,29.4],["2024-11",196.3,29.1],["2024-12",208.4,27.8],["2025-01",166.6,30.7],["2025-02",144.3,30.4],["2025-03",191.6,30.6],["2025-04",277.3,29.8],["2025-05",311.5,29.8],["2025-06",351.7,28.9],["2025-07",445.1,29.0],["2025-08",391.8,30.5],["2025-09",359.8,30.2],["2025-10",305.8,30.6],["2025-11",209.6,30.5],["2025-12",255.8,29.5],["2026-01",187.3,31.8],["2026-02",155.6,32.0],["2026-03",216.6,30.7],["2026-04",270.3,30.3],["2026-05",358.2,31.8],["2026-06",419.4,29.5],["2026-07",502.9,30.0],["2026-08",447.0,31.8],["2026-09",332.8,31.6],["2026-10",316.4,31.9],["2026-11",227.7,31.6],["2026-12",272.4,30.9]];
+const MN=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const YC={2024:C('base'),2025:C('light'),2026:C('main')};
+const g1m=tog('t1m',d1),g1y=(document.getElementById('t1y').dataset.multi=1,tog('t1y',d1));
+const PP=[['Burn - 2+1 у HoReCa',69.6],['Monster - запуск',39.8],['FuzeTea - літо',12.8],['Новорічна вантажівка 2024',6.3],['Fanta - шкільний сезон',6.1],['Новорічна вантажівка 2025',3.8],['Літо з Coca-Cola 2024',0.4],['Літо з Coca-Cola 2025',-2.1],['Літо з Coca-Cola 2026',-5.5],['Zero Sugar - дегустації*',-20.4],['JD & Coca-Cola - тераси*',-26.9]];
+function d1(){const m=g1m(),promo=m==='promo',svg=document.getElementById('c1'),pp=document.getElementById('c1p');svg.style.display=promo?'none':'';pp.hidden=!promo;document.getElementById('t1y').style.display=promo?'none':'';document.getElementById('n1').hidden=promo;if(promo){hbars(pp.firstChild,PP.map(([l,v])=>({l,v,t:f(v,1,1)+'%',tip:`${l}: частка бренду після акції ${f(v,1,1)}% до рівня «до»`,c:l.endsWith('*')?C('base'):v>=0?C('main'):C('warn')})));return}const ys=g1y(),k=m==='rev'?1:2;lineChart(document.getElementById('c1'),ys.map(y=>({name:y,c:YC[y],w:y==='2026'?3:2,pts:MON.filter(r=>r[0].startsWith(y)).map(r=>r[k])})),MN,m==='rev'?{min:0,max:540,ticks:[0,100,200,300,400,500],unit:' млн грн',bands:[[8,9]]}:{min:26,max:33,ticks:[26,28,30,32],unit:'%',bands:[[8,9]]})}
+d1();
+
+// Q2
+const RG=['Північ','Центр','Захід','Південь','Схід'],CH=["Дистриб'ютори",'Мережі','Традиційна роздріб','HoReCa','АЗС'];
+const HM=[[34.3,33.5,36.8,35.9,36.8],[31.4,29.9,33.9,32.9,33.2],[29.1,27.7,31.8,31.8,32.7],[27.1,27.1,30.0,29.4,31.1],[27.0,25.6,29.7,28.9,28.6]];
+const g2=tog('t2',d2);
+function d2(){const v=g2(),el=document.getElementById('c2');if(v==='heat'){const mix=t=>`color-mix(in srgb, ${C('main')} ${Math.round((t-25)/12*100)}%, ${C('card')})`;el.innerHTML=`<div style="display:grid;grid-template-columns:76px repeat(5,minmax(0,1fr));gap:4px;font-size:13px"><span></span>${CH.map(c=>`<span style="color:var(--mut);text-align:center">${c}</span>`).join('')}${RG.map((r,i)=>`<span style="align-self:center;color:var(--mut)">${r}</span>`+HM[i].map((v,j)=>`<div data-tip="${r} · ${CH[j]}: маржа ${f(v)}%" style="background:${mix(v)};color:${v>31?'#fff':'var(--ink)'};border-radius:6px;padding:12px 0;text-align:center;font-weight:600">${f(v)}%</div>`).join('')).join('')}</div>`}else{el.innerHTML='<div class="hb"></div>';const d=v==='reg'?[['Захід',3189.3,28.9,30.3],['Північ',2552.3,34.2,15.0],['Схід',1773.3,26.8,36.9],['Центр',1435.5,31.1,24.7],['Південь',970.3,27.2,35.2]]:[["Дистриб'ютори",7368.4,30.2,26.3],['Мережі',2162.7,29.0,29.0],['АЗС',157.1,33.1,31.7],['HoReCa',144.3,32.1,40.6],['Традиційна роздріб',88.1,32.5,37.8]];hbars(el.firstChild,d.map(([l,r,m,lc])=>({l,v:r,t:`${r.toLocaleString('uk-UA')} млн · ${f(m)}%`,tip:`${l}: виручка ${r.toLocaleString('uk-UA')} млн грн, маржа ${f(m)}%, логістика ${f(lc)} грн/кейс`,c:m<29?C('warn'):C('main')})));el.insertAdjacentHTML('beforeend','<p class="note">Виручка 2024-2026, млн грн · валова маржа. Кораловим - маржа нижча за 29%.</p>')}}
+d2();
+
+// Q3
+const BR=[['Monster',0.99],['FuzeTea',0.78],['Coca-Cola Zero Sugar',0.31],["Jack Daniel's & Coca-Cola",0.30],['Costa Coffee',0.20],['Burn',0.16],['Powerade',0.08],['BonAqua',-0.02],['Schweppes',-0.13],['Rich',-0.13],['Добрий',-0.36],['Sprite',-0.75],['Fanta',-1.11],['Coca-Cola',-2.44]];
+const CT=[['Енергетики',1.15,16.0],['Чай',0.78,16.1],['Слабоалкогольні (RTD)',0.30,33.7],['Холодна кава',0.20,137.4],['Ізотоніки',0.08,8.3],['Вода',-0.02,-0.2],['Соки',-0.49,-6.3],['Газовані напої',-4.12,-5.4]];
+const g3=tog('t3',d3);
+function d3(){const b=g3()==='b';hbars(document.getElementById('c3'),(b?BR:CT).map(([l,v,p])=>({l,v,t:f(v,2,1),tip:`${l}: ${f(v,2,1)} млн л${p!=null?` (${f(p,1,1)}%)`:''}`,c:v>=0?C('main'):C('warn')})))}
+d3();
+
+// Q4 / Q18
+const ABC=[["Coca-Cola Original 1 л PET",250.4,80.9],["Monster Energy 0,5 л CAN",241.8,79.7],["Monster Ultra Zero 0,5 л CAN",235.2,72.8],["Coca-Cola Original 0,33 л CAN",195.8,71.4],["Coca-Cola Zero Sugar 1 л PET",194.3,71.2],["Coca-Cola Original 1,5 л PET",147.5,41.1],["Coca-Cola Original 2 л PET",144.2,44.4],["Coca-Cola Zero Sugar 0,33 л CAN",139.1,51.3],["Coca-Cola Original 0,5 л PET",137.0,40.5],["Coca-Cola Original 0,25 л Glass",133.9,43.9],["Sprite Лимон-лайм 1 л PET",114.2,37.1],["Coca-Cola Zero Sugar 0,5 л PET",104.1,28.4],["Jack Daniel's & Coca-Cola Zero Sugar 0,33 л CAN",98.8,31.0],["Burn Original 0,5 л CAN",92.3,29.3],["Burn Mango 0,5 л CAN",89.8,28.9],["Jack Daniel's & Coca-Cola Original 0,33 л CAN",89.4,26.0],["Fanta Ананас 1 л PET",76.9,25.8],["Fanta Апельсин 1 л PET",75.6,23.8],["Sprite Лимон-лайм 2 л PET",75.1,23.5],["FuzeTea Персик 1 л PET",68.4,21.7],["Добрий Мультифрукт 1 л Tetra",67.7,13.0],["Добрий Яблуко 1 л Tetra",65.9,15.2],["Sprite Лимон-лайм 0,5 л PET",65.7,19.0],["BonAqua Газована 1 л PET",62.9,19.2],["Burn Original 0,25 л CAN",61.5,22.3],["FuzeTea Манго-ромашка 1 л PET",61.0,19.5],["Fanta Апельсин 0,33 л CAN",55.5,20.0],["Powerade Ice Storm 0,5 л PET",53.3,16.3],["Rich Апельсин 1 л Tetra",45.9,9.9],["Rich Яблуко 1 л Tetra",45.8,9.9],["Fanta Апельсин 2 л PET",44.3,12.7],["Fanta Апельсин 0,5 л PET",41.3,12.5],["BonAqua Негазована 0,5 л PET",41.1,11.1],["Schweppes Indian Tonic 1 л PET",40.0,14.6],["Rich Томат 1 л Tetra",39.6,9.1],["FuzeTea Лимон 0,5 л PET",36.1,9.5],["BonAqua Негазована 1,5 л PET",34.3,6.2],["BonAqua Сильногазована 1,5 л PET",32.5,5.5],["Schweppes Bitter Lemon 0,33 л CAN",30.7,12.2],["Costa Coffee Latte 0,25 л CAN",30.1,7.7],["Costa Coffee Caramel Latte 0,25 л CAN",29.7,8.8],["Добрий Апельсин 0,2 л Tetra",17.6,3.5]];
+function classes(k){const s=[...ABC].sort((a,b)=>b[k]-a[k]),tot=s.reduce((a,r)=>a+r[k],0);let c=0;const m={};s.forEach(r=>{c+=r[k];m[r[0]]=c/tot<=.8?'A':c/tot<=.95?'B':'C'});return{s,tot,m}}
+const CA=classes(1),CP=classes(2);
+const g4=tog('t4',d4);
+function d4(){const k=+g4(),{s,tot,m}=k===1?CA:CP,other=k===1?CP.m:CA.m,svg=document.getElementById('c4');const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight||280,B=20,n=s.length,bw=(W-40)/n,mx=s[0][k];let h='',cum=0,pts=[];s.forEach((r,i)=>{const bh=r[k]/mx*(H-B-40),x=34+i*bw;cum+=r[k];pts.push([x+bw/2,10+(1-cum/tot)*(H-B-20)]);const col={A:C('main'),B:C('light'),C:C('base')}[m[r[0]]];h+=`<rect x="${x+1}" y="${H-B-bh}" width="${Math.max(bw-2,1)}" height="${bh}" rx="2" fill="${col}" ${m[r[0]]!==other[r[0]]?`stroke="${C('warn')}" stroke-width="2"`:''} data-tip="${r[0]}: ${k===1?'виручка':'прибуток'} ${f(r[k])} млн грн · клас ${m[r[0]]}${m[r[0]]!==other[r[0]]?` (за ${k===1?'прибутком':'виручкою'} - ${other[r[0]]})`:''}"/>`});h+=`<polyline fill="none" stroke="${C('warn')}" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;[80,95].forEach(p=>{const yy=10+(1-p/100)*(H-B-20);h+=`<line x1="34" x2="${W-6}" y1="${yy}" y2="${yy}" stroke="${C('mut')}" stroke-dasharray="4 4"/><text x="30" y="${yy+4}" text-anchor="end">${p}%</text>`});h+=`<text x="34" y="${H-4}">SKU за спаданням (обведено - змінюють клас)</text>`;svg.innerHTML=h};new ResizeObserver(draw).observe(svg);draw();
+const cnt=c=>Object.values(m).filter(v=>v===c).length,sh=c=>s.filter(r=>m[r[0]]===c).reduce((a,r)=>a+r[k],0)/tot*100;document.getElementById('c4s').innerHTML=`<div class="big" style="grid-template-columns:1fr">${['A','B','C'].map(c=>`<div><b ${c==='C'?'style="color:var(--mut)"':''}>${c}: ${cnt(c)} SKU</b><span>${f(sh(c))}% ${k===1?'виручки':'валового прибутку'} 2026 року</span></div>`).join('')}</div>`}
+d4();
+
+// Q5
+const g5=tog('t5',d5);
+function d5(){const ch=g5()==='ch';const d=ch?[['Традиційна роздріб',89.8],['АЗС',92.5],["Дистриб'ютори",94.3],['Мережі',95.0],['HoReCa',96.3]]:[['Соки',86.3],['Газовані напої',90.1],['Вода',93.8],['Ізотоніки',99.9],['Чай',108.5],['Енергетики',116.5],['RTD',118.4],['Холодна кава',121.8]];hbars(document.getElementById('c5'),d.map(([l,v])=>({l,v:v-100,t:f(v-100,1,1)+' п.п.',tip:`${l}: виконання ${f(v)}%`,c:v<100?C('warn'):C('main')})))}
+d5();
+
+// Q6
+const WH=['Львів','Велика Димерка','Вінниця','Рівне','Дніпро','Одеса','Полтава','Харків'];
+const OT=[[52.1,51.5,48.5,39.7,34.8,30.7,27.2,25.9],[19.0,24.2,18.5,19.7,10.3,7.1,15.3,7.6],[38.4,24.8,21.7,5.5,20.5,21.4,7.3,15.5]];
+const FR=[[97.2,97.2,96.1,93.9,94.8,92.8,91.1,92.6],[87.2,86.7,80.1,84.7,83.2,78.7,82.3,79.3],[98.5,96.3,94.3,89.6,91.3,91.3,85.8,92.9]];
+const TOT=[[41.8,95.3],[16.1,83.7],[22.0,93.6]],PC=[C('base'),C('warn'),C('main')],PN=['звичайний період','атака','відновлення'];
+const g6p=tog('t6p',d6),g6m=tog('t6m',d6);
+const WHY=[['Рівне',6.1,18.8,1.6],['Полтава',15.5,17.9,4.6],['Харків',20.6,15.4,6.5],['Одеса',15.8,15.3,4.0],['Дніпро',18.5,12.8,4.1],['Вінниця',8.5,12.7,1.9],['Львів',6.8,10.2,1.1],['Велика Димерка',11.6,9.8,1.6]],WO=[[75.9,10.8,15491],[66.5,4.9,1430],[79.6,4.8,1306]];
+function d6(){const p=+g6p(),mode=g6m(),why=mode==='why',l6=document.getElementById('l6');l6.hidden=!why;
+if(why){document.getElementById('c6').innerHTML=WHY.map(([w,a,b,c])=>`<div class="r"><span>${w}</span><div class="t" style="display:flex;gap:2px">${[[b,'warn','лише неповна'],[a,'light','лише запізнення'],[c,'main','обидві причини']].map(([v,k,n])=>`<span data-tip="${w}: ${n} - ${f(v)}% рядків" style="width:${v*2.2}%;background:var(--${k});border-radius:3px;color:${k==='light'?'var(--ink)':'#fff'};font-size:12px;line-height:inherit;text-align:center;overflow:hidden">${v>=5?f(v):''}</span>`).join('')}<span style="font-size:13px;margin-left:6px;align-self:center">${f(a+b+c)}%</span></div></div>`).join('');
+document.getElementById('k6a').textContent=f(WO[p][0])+'%';document.getElementById('s6a').textContent=`замовлень зі збоєм (${PN[p]}) не стали OTIF лише через неповні рядки`;document.getElementById('k6b').textContent=f(WO[p][1])+'%';document.getElementById('s6b').textContent='лише через запізнення';document.getElementById('s6c').textContent='Головний резерв OTIF - запаси. Виняток - Харків і Дніпро: там головне - запізнення. Частки рядків за 2024-2026 роки.';return}
+document.getElementById('s6a').textContent='OTIF усіх складів';document.getElementById('s6b').textContent='fill rate усіх складів';document.getElementById('s6c').textContent='OTIF рахується за замовленнями: у замовленні 8-9 позицій, і досить однієї неповної.';
+const o=mode==='otif',d=o?OT:FR;hbars(document.getElementById('c6'),WH.map((w,i)=>({l:w,v:d[p][i],t:f(d[p][i])+'%',tip:`${w}: ${o?'OTIF':'fill rate'} ${f(d[p][i])}% (звичайний період - ${f(d[0][i])}%)`,c:PC[p]})),{min:0,max:100});document.getElementById('k6a').textContent=f(TOT[p][0])+'%';document.getElementById('k6b').textContent=f(TOT[p][1])+'%'}
+d6();
+
+// Q7
+lineChart(document.getElementById('c7'),[{name:'2025',c:C('base'),pts:[1.7,4.4,6.6,7.5,5.5,5.7,5.2,5.4,6.4,4.4,3.5,8.2]},{name:'2026',c:C('main'),w:3,pts:[2.1,4.0,10.7,8.3,6.6,5.4,5.0,5.1,24.8,18.9,6.5,8.6]}],MN,{min:0,max:30,ticks:[0,10,20,30],unit:'%',bands:[[8,9,'атака']]});
+
+// Q8
+const g8=tog('t8',d8);
+function d8(){const v=g8(),el=document.getElementById('c8'),t=document.getElementById('c8t');if(v==='t'){vbars(el,[['нижче 0°',66.5,188],['0-10°',82.5,214],['10-20°',112.0,187],['20° і вище',143.5,179]].map(([l,x,n])=>({l,bars:[{v:x,t:f(x),c:x>100?C('main'):C('light'),tip:`${l}: середній індекс ${f(x)} (${n} пар «місяць × область»)`}]})),160,{line:100,lineLabel:'звичайний місяць = 100'});t.innerHTML='<li>У спеку область продає <b>в 2,2 раза більше</b>, ніж у мороз</li><li>Кореляція з індексом обсягу <b>r = 0,63</b>, p < 0,001</li><li>Виробництво й запаси - <b>за прогнозом температури</b></li>'}else if(v==='o'){vbars(el,[['0 год',67.0,28],['1-20 год',68.9,49],['21-60 год',72.0,142],['понад 60 год',69.3,45]].map(([l,x,n])=>({l,bars:[{v:x,t:f(x),c:C('light'),tip:`${l} відключень: індекс ${f(x)} (${n} пар)`}]})),160,{line:100,lineLabel:'звичайний місяць = 100'});t.innerHTML='<li>Усередині зими індекс <b>67-72</b> за будь-яких відключень</li><li>Від\'ємна кореляція за рік (−0,22) - <b>ефект сезону</b></li><li>Бізнес <b>адаптувався</b> до графіків відключень</li>'}else{el.innerHTML='<div class="hb"></div>';hbars(el.firstChild,[{l:'Знижка вища за звичайну',v:6.2,t:'+6,2 пункта',tip:'355 пар: знижка на 0,45 п.п. вища за звичайну'},{l:'Знижка нижча за звичайну',v:-5.4,t:'−5,4 пункта',c:C('warn'),tip:'413 пар: знижка на 0,39 п.п. нижча за звичайну'}],{min:-9,max:9});el.insertAdjacentHTML('beforeend','<p class="note">Відхилення індексу обсягу від звичайного для цієї області й місяця.</p>');t.innerHTML='<li>Знижки збільшують обсяг і <b>без ефекту сезону</b> (r = 0,44)</li><li>Але знижку отримує <b>весь обсяг</b>, тож маржа втрачається більше</li><li>Промо краще проводити <b>в холодні місяці</b></li>'}}
+d8();
+
+// Q9
+const g9=tog('t9',d9);
+function d9(){const el=document.getElementById('c9'),t=document.getElementById('c9t');if(g9()==='app'){el.innerHTML='<div class="hb"></div>';hbars(el.firstChild,[['Замовлення за 60 днів',11.9,'p = 6,7·10⁻⁶'],['Обсяг, л',18.8,'p = 6,3·10⁻⁵'],['Повторні замовлення',20.0,'59,5% → 71,4% (+11,9 п.п.), p = 2,6·10⁻⁶'],['Середній чек',5.9,'p = 0,041 > 0,0125 (поправка Бонферроні)']].map(([l,v,p])=>({l,v,t:f(v,1,1)+'%',tip:`${l}: ${f(v,1,1)}% · ${p}`,c:l==='Середній чек'?C('base'):C('main')})),{min:0});el.insertAdjacentHTML('beforeend','<p class="note">Приріст у тестовій групі порівняно з контрольною. Сірим - незначуще з поправкою Бонферроні.</p>');t.innerHTML='<li>1 400 точок, 60 днів, <b>t-тест Велча і z-тест</b></li><li>До тесту групи були порівнянні (p = 0,16)</li><li>Застосунок збільшує <b>частоту</b> замовлень, а не їхній розмір</li>'}else{vbars(el,[['Мінімаркет',185,596,-69],['АЗС',145,486,-70],['Біля дому',76,358,-79],['Кіоск',40,218,-82]].map(([l,g,c,r])=>({l:`${l}<br>ROI ${r}%`,bars:[{v:g,t:g,c:C('main'),tip:`${l}: додатковий прибуток ${g} грн на точку`},{v:c,t:c,c:C('warn'),tip:`${l}: витрати ${c} грн на точку, ROI ${r}%`}]})),640);el.insertAdjacentHTML('beforeend','<div class="leg"><span><i style="background:var(--main)"></i>Додатковий валовий прибуток на точку</span><span><i style="background:var(--warn)"></i>Витрати на акцію на точку</span></div>');t.innerHTML='<li>«10+1» <b>збільшує обсяг</b> і повторні замовлення (p < 0,05)</li><li>Але ROI <b>від −69% до −82%</b>: безкоштовні кейси дорожчі за приріст</li><li>У нинішньому вигляді <b>не масштабувати</b></li>'}}
+d9();
+
+// Q10
+const g10=tog('t10',d10);
+function d10(){const full=g10()==='f';vbars(document.getElementById('c10'),[['Усі клієнти (61)',8.9,23.2],['HoReCa (32)',7.3,13.2],['Традиційна роздріб (29)',11.5,122.4]].map(([l,a,b])=>{const v=full?a:b;return{l,bars:[{v,t:f(v),c:full?C('base'):(v>84?C('warn'):C('main')),tip:`${l}: ${f(a)} міс. на всьому прибутку, ${f(b)} міс. на додатковому`}]}}),130,{line:84,lineLabel:'строк служби 84 міс.'})}
+d10();
+
+// Q11
+const g11=tog('t11',d11);
+const W11=[['Велика Димерка',0,12.7,100.7],['Вінниця',290,23.8,107.7],['Рівне',340,24.6,86.1],['Полтава',350,29.0,68.8],['Дніпро',470,35.9,136.6],['Харків',470,38.5,98.6],['Одеса',500,35.2,122.8],['Львів',560,33.5,248.2]];
+const LB={'Велика Димерка':[18,20,'start'],'Вінниця':[-18,-10,'end'],'Рівне':[16,20,'start'],'Полтава':[-14,-14,'end'],'Дніпро':[-24,4,'end'],'Харків':[-18,-12,'end'],'Одеса':[6,-32,'start'],'Львів':[0,36,'middle']};
+function d11(){const el=document.getElementById('c11');if(g11()==='s'){el.innerHTML='<div class="hb"></div>';hbars(el.firstChild,[['до 20 кейсів',40.1,11.6],['21-50',38.7,11.4],['51-100',37.4,10.9],['101-300',36.2,10.6],['понад 300',26.9,9.7]].map(([l,v,s])=>({l,v,t:f(v)+' грн',tip:`${l}: ${f(v)} грн на кейс, ${f(s)}% виручки`,c:v>35?C('warn'):C('main')})),{min:0});el.insertAdjacentHTML('beforeend','<p class="note">Логістика на кейс за розміром замовлення.</p>');return}el.innerHTML='<svg class="ch"></svg><p class="note">Розмір кола - сума витрат на логістику складу. Пунктир - лінія тренду.</p>';const svg=el.firstChild;const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight||270,x=d=>44+d/600*(W-70),y=v=>H-26-v/45*(H-40);let s='';[0,10,20,30,40].forEach(t=>s+=`<line x1="44" x2="${W-10}" y1="${y(t)}" y2="${y(t)}" stroke="${C('line')}"/><text x="38" y="${y(t)+4}" text-anchor="end">${t}</text>`);[0,200,400,600].forEach(t=>s+=`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${t} км</text>`);s+=`<line x1="${x(0)}" y1="${y(12.23)}" x2="${x(580)}" y2="${y(12.23+0.0454*580)}" stroke="${C('mut')}" stroke-dasharray="6 4"/>`;W11.forEach(([n,d,v,m])=>{s+=`<circle cx="${x(d)}" cy="${y(v)}" r="${Math.sqrt(m)*1.3}" fill="${n==='Харків'?C('warn'):C('main')}" fill-opacity=".85" stroke="${C('card')}" stroke-width="2" data-tip="${n}: ${d} км від хабу, ${f(v)} грн на кейс, логістика ${f(m)} млн грн"/>`;const [dx,dy,an]=LB[n];s+=`<text x="${x(d)+dx}" y="${y(v)+dy}" text-anchor="${an}" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">${n} - ${f(v)}</text>`});svg.innerHTML=s};new ResizeObserver(draw).observe(svg);draw()}
+d11();
+
+// Q12
+const g12=tog('t12',d12),N12=document.getElementById('n12').textContent;
+function d12(){const n=document.getElementById('n12');if(g12()==='ch'){hbars(document.getElementById('c12'),[["Дистриб'ютори",2.0,10.9],['Мережі',1.8,10.3],['АЗС',1.7,5.9],['HoReCa',1.6,5.0],['Традиційна роздріб',0.9,2.6]].map(([l,v,d])=>({l:`${l} · знижка ${f(d)}%`,v,t:f(v,1,1)+'%',c:d>10?C('warn'):C('main'),tip:`${l}: середня знижка ${f(d)}%, обсяг +${f(v)}% на 1 п.п. знижки`})),{min:0,max:3});n.textContent='Обсяг при знижці на 1 п.п. більшій, за каналами (клієнт × SKU × місяць). Кораловим - канали з найглибшою знижкою.'}else{hbars(document.getElementById('c12'),[['Наївно: усі рядки разом',28.7,C('base')],['Той самий клієнт × SKU',4.0,C('base')],['Той самий клієнт × SKU × місяць',1.9,C('main')]].map(([l,v,c])=>({l,v,t:f(v,1,1)+'%',c,tip:`${l}: ${f(v,1,1)}% обсягу на 1 п.п. знижки`})),{min:0});n.textContent=N12}}
+d12();
+
+// Q13
+const S13=[[[2.26,0],[2.66,1.99],[3.30,2.79]],[[2.06,0],[2.11,1.21],[2.35,1.52]]];
+const g13=tog('t13',d13);
+function d13(){const d=S13[+g13()],el=document.getElementById('c13');const mx=6.5;el.innerHTML=`<div class="vb">${d.map(([o,n],i)=>`<div class="c"><div style="width:min(90px,60%);display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative"><span style="position:absolute;bottom:${(o+n)/mx*100}%;width:100%;text-align:center;font-size:13px;padding-bottom:3px">${f(o+n,2)}</span><div data-tip="Нові SKU ${2024+i}: ${f(n,2)} млн л" style="height:${n/mx*100}%;background:var(--main);border-radius:4px 4px 0 0;transition:height .4s"></div><div data-tip="Старі SKU ${2024+i}: ${f(o,2)} млн л" style="height:${o/mx*100}%;background:var(--base);transition:height .4s"></div></div></div>`).join('')}</div><div class="vl"><span>2024</span><span>2025</span><span>2026</span></div>`}
+d13();
+
+// Q14
+{const svg=document.getElementById('c14'),D=[['RTD',48.5,16.7],['Енергетики',44.2,17.5],['Вода',43.0,9.0],['Чай',42.7,11.6],['Ізотоніки',42.6,8.1],['Холодна кава',36.8,25.7],['Газовані',30.5,11.5],['Соки',19.9,14.5]];const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight||290,L=100,x=v=>L+v/55*(W-L-20),rh=(H-30)/D.length;let s='';[10,25].forEach(b=>s+=`<line x1="${x(b)}" x2="${x(b)}" y1="0" y2="${H-24}" stroke="${C('mut')}" stroke-dasharray="4 4"/>`);s+=`<text x="${x(5)}" y="${H-6}" text-anchor="middle">X ≤10%</text><text x="${x(17.5)}" y="${H-6}" text-anchor="middle">Y 10-25%</text><text x="${x(40)}" y="${H-6}" text-anchor="middle">Z >25%</text>`;D.forEach(([n,a,b],i)=>{const yy=10+i*rh+rh/2;s+=`<text x="${L-8}" y="${yy+4}" text-anchor="end">${n}</text><line x1="${x(b)}" x2="${x(a)}" y1="${yy}" y2="${yy}" stroke="${C('line')}" stroke-width="4"/><circle cx="${x(a)}" cy="${yy}" r="7" fill="${C('base')}" data-tip="${n}: CV із сезонністю ${f(a)}%"/><circle cx="${x(b)}" cy="${yy}" r="7" fill="${C('main')}" data-tip="${n}: CV без сезонності ${f(b)}%"/>`});svg.innerHTML=s};new ResizeObserver(draw).observe(svg);draw()}
+
+// Q15
+const g15=document.getElementById('g15');
+function d15(){const g=+g15.value,cap=1140.191,d27=1135.241*(1+g/100);document.getElementById('g15v').textContent=g+'%';vbars(document.getElementById('c15'),[['2024',629.522],['2025',934.886],['2026',1135.241],[`2027 (+${g}%)`,d27]].map(([l,v],i)=>({l,bars:[{v,t:Math.round(v).toLocaleString('uk-UA'),c:i<3?C('main'):C('light'),hatch:i===3,tip:`${l}: ${Math.round(v).toLocaleString('uk-UA')} тис. кейсів, ${Math.round(v/cap*100)}% потужності`}]})),1600,{line:cap,lineLabel:'потужність CAN - 1 140 тис.'});const sh=Math.max(0,d27-cap);document.getElementById('k15').textContent=sh>0?f(sh)+' тис.':'0';}
+g15.addEventListener('input',d15);d15();
+
+// Q16
+const p16=document.getElementById('p16'),H16=MON.slice(12).map(r=>r[1]),B16=[184.4,153.2,213.2];
+function d16(){const p=+p16.value,fc=B16.map(v=>v*(1+p/100));document.getElementById('p16v').textContent=p+'%';document.getElementById('k16').textContent=f(550.74*(1+p/100))+' млн';const lab=[...MN.map((m,i)=>i===0?'2025':i%3===0?m:''),...MN.map((m,i)=>i===0?'2026':i%3===0?m:''),'2027','',''];lineChart(document.getElementById('c16'),[{name:'Факт',c:C('main'),pts:H16,tl:i=>MN[i%12]+' '+(2025+Math.floor(i/12))},{name:`Прогноз (прайс +${p}%)`,c:C('warn'),dash:1,off:23,pts:[H16[23],...fc],tl:i=>i<24?'гру 2026':MN[i-24]+' 2027'}],lab,{min:0,max:540,ticks:[0,100,200,300,400,500],unit:' млн грн',bands:[[20,21],[24,26,'прогноз']]})}
+p16.addEventListener('input',d16);d16();
+
+// Q17
+vbars(document.getElementById('c17'),[['2024<br>+21,9 млн',25.0,3.1,7,6],['2025<br>+33,7 млн',131.9,98.1,10,4],['2026<br>−42,9 млн',63.9,106.9,6,13]].map(([l,a,b,na,nb])=>({l,bars:[{v:a,t:f(a),c:C('main'),tip:`Прийшли: ${na} клієнтів, ${f(a)} млн грн за перші 12 міс.`},{v:b,t:f(b),c:C('warn'),tip:`Пішли: ${nb} клієнтів, ${f(b)} млн грн за останні 12 міс.`}]})),150);
+
+// Q18
+document.getElementById('c18').innerHTML=[['Соки',72.0,6.6,21.5],['Вода',51.1,24.2,24.7],['Холодна кава',66.9,5.6,27.5],['RTD',67.4,2.3,30.3],['Ізотоніки',59.4,10.1,30.5],['Чай',59.7,9.7,30.6],['Енергетики',62.0,5.6,32.3],['Газовані напої',56.5,10.8,32.6]].map(([n,a,b,c])=>{const t=a+b+c;return`<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;margin-bottom:6px"><span>${n}</span><div style="display:flex;height:24px;border-radius:4px;overflow:hidden">${[[a,'base','Собівартість'],[b,'warn','Логістика'],[c,'main','Валова маржа']].map(([v,k,l])=>`<div data-tip="${n} · ${l}: ${f(v)}% виручки" style="width:${v/t*100}%;background:var(--${k});color:${k==='base'?'var(--ink)':'#fff'};font-size:12px;line-height:24px;text-align:center;overflow:hidden">${v>=8?f(v,k==='main'?1:0)+'%':''}</div>`).join('')}</div></div>`}).join('');
+
+// Q19
+const r19=document.getElementById('r19'),T19=[[0,10.5],[7,32.7],[14,855.0],[21,859.8],[30,1064.5],[45,618.2],[60,265.9]],CH19=[['Мережі',854.8,46.0,30.2],["Дистриб'ютори",2700.0,23.9,31.2],['HoReCa',56.4,13.7,32.9],['АЗС',62.4,18.5,33.9],['Традиційна роздріб',33.0,7.3,33.6]];
+const g19=tog('t19',d19);
+function d19(){const r=+r19.value/100,cap=+g19();document.getElementById('r19v').textContent=Math.round(r*100)+'%';const cost=T19.reduce((a,[d,v])=>a+v*d/365*r,0),capped=T19.reduce((a,[d,v])=>a+v*Math.min(d,cap)/365*r,0);document.getElementById('k19a').textContent=f(cost)+' млн';document.getElementById('k19b').textContent=f(cost-capped)+' млн';hbars(document.getElementById('c19'),CH19.map(([l,v,d,m])=>{const after=m-d/365*r*100;return{l,v:after,t:`${f(m)}% → ${f(after)}%`,tip:`${l}: ${f(d)} днів відтермінування, маржа ${f(m)}% → ${f(after)}% після вартості грошей`,c:after<29?C('warn'):C('main')}}),{min:0,max:34})}
+r19.addEventListener('input',d19);d19();
+
+// Simulator 2027
+{
+const $=id=>document.getElementById(id);
+const B={cases:12.036553,P:307.9429,Cc:183.0346,L:29.3263,D:0.1147,trend:-0.0155,rev:3706.571,gp:1150.497,credit:58.06};
+const T=[[0,10.5],[7,32.7],[14,855.0],[21,859.8],[30,1064.5],[45,618.2],[60,265.9]];
+const WH=[['Велика Димерка',0,100688,7955497,2213849,777313,.515],['Вінниця',290,107672,4516582,1244950,388796,.485],['Рівне',340,86105,3495769,975096,299587,.397],['Полтава',350,68766,2374179,663212,195246,.272],['Дніпро',470,136633,3809067,1067738,291376,.348],['Харків',470,98644,2561797,705516,183258,.259],['Одеса',500,122781,3491166,970287,263637,.307],['Львів',560,248174,7416716,2079978,579974,.521]];
+const PR={none:{p:0,e:0,d:0,c:11,l:8,g:10,b:0,k:60,r:20,n:false},stress:{p:0,e:0,d:2,c:13,l:15,g:21,b:0,k:60,r:24,n:false},plan:{p:7,e:0,d:-1,c:11,l:8,g:10,b:120,k:30,r:20,n:true}};
+const IDS={p:'sp',e:'se',d:'sd',c:'sc',l:'sl',g:'sg',b:'sb',k:'sk',r:'sr'};
+let view='wf',preset='none';
+const st=()=>{const o={};for(const k in IDS)o[k]=+$(IDS[k]).value;o.n=$('sn').checked;return o};
+const set=s=>{for(const k in IDS)$(IDS[k]).value=s[k];$('sn').checked=s.n};
+function model(s){
+ const cases=B.cases*(1+B.trend)*(1-s.e*s.p/100)*(1+0.0186*s.d);
+ const discF=(1-(B.D+s.d/100))/(1-B.D),pf=(1+s.p/100)*discF;
+ const P=B.P*pf,Cc=B.Cc*(1+s.c/100),L=B.L*(1+s.l/100),m0=B.P-B.Cc-B.L;
+ const dV=(cases-B.cases)*m0,dP=cases*(P-B.P),dC=-cases*(Cc-B.Cc),dL=-cases*(L-B.L);
+ const gpA=cases*(P-Cc-L),revA=cases*P;
+ const def=Math.max(0,1135.241*(1+s.g/100)-1140.191-s.b);
+ const canRev=def*528*pf/1000,canGP=def*(528*pf-353*(1+s.c/100))/1000;
+ const nRev=s.n?0:61.6*pf,nGP=nRev*gpA/revA;
+ const rev=revA-canRev-nRev,gp=gpA-canGP-nGP;
+ const k=rev/B.rev,cap=s.k>=60?999:s.k;
+ const credit=T.reduce((a,[d,v])=>a+v*k*Math.min(d,cap)/365*s.r/100,0);
+ return{cases,P,Cc,L,pf,dV,dP,dC,dL,def,canRev,canGP,nRev,nGP,rev,gp,credit,after:gp-credit,margin:gp/rev*100,
+  wh:WH.map(([n,km,lg,cs,net,g,o])=>{const r=net*1000/cs,lc=lg*1000/cs,cc=r-g*1000/cs-lc,r1=r*pf,m1=(r1-cc*(1+s.c/100)-lc*(1+s.l/100))/r1*100;return{n,km,lc,lc1:lc*(1+s.l/100),m:g/net*100,m1,o}})};
+}
+const fm=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-','−');
+const sg=(v,d=1)=>(v>0?'+':'')+fm(v,d);
+function kpis(m){
+ const it=[['Виручка 2027, млн грн',fm(m.rev),m.rev-B.rev,' млн',1],['Валовий прибуток, млн грн',fm(m.gp),m.gp-B.gp,' млн',1],['Валова маржа',fm(m.margin)+'%',m.margin-31.0,' п.п.',1],['Дефіцит CAN, тис. кейсів',fm(m.def,0),m.def,' тис.',-1],['Вартість відтермінування',fm(m.credit)+' млн',m.credit-B.credit,' млн',-1]];
+ $('kp').innerHTML=it.map(([l,v,d,u,g])=>`<div><span>${l}</span><b>${v}</b><em class="${Math.abs(d)<0.05?'':(d*g>0?'up':'dn')}">${sg(d)}${u} до 2026</em></div>`).join('');
+}
+function wf(m){
+ const it=[['ВП|2026',B.gp,1],['Обсяг|',m.dV],['Ціна,|знижки',m.dP],['Собівар-|тість',m.dC],['Логіс-|тика',m.dL],['Дефіцит|CAN',-m.canGP],['Втрата|мереж',-m.nGP],['ВП|2027',m.gp,1],['Відтер-|мінування',-m.credit],['Після|вартості',m.after,1]];
+ let run=0;const bars=it.map(([l,v,t])=>{let a,b;if(t){a=0;b=v;run=v}else{a=run;b=run+v;run=b}return{l,v,t,a,b}});
+ const hi=Math.max(...bars.map(x=>Math.max(x.a,x.b)))*1.12,lo=Math.min(0,...bars.map(x=>Math.min(x.a,x.b)));
+ $('simout').innerHTML='<svg class="ch" id="wfs" style="height:clamp(240px,40vh,380px)"></svg>';
+ const svg=$('wfs'),W=svg.clientWidth||700,H=svg.clientHeight||320,Lm=46,Bm=44,Tm=18,n=bars.length,bw=(W-Lm-10)/n;
+ const y=v=>Tm+(1-(v-lo)/(hi-lo))*(H-Tm-Bm);let s='';
+ const step=hi>1400?400:200;for(let t=0;t<=hi;t+=step)s+=`<line x1="${Lm}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${Lm-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+ bars.forEach((x,i)=>{const x0=Lm+i*bw+bw*.14,w=bw*.72,top=y(Math.max(x.a,x.b)),h=Math.max(1.5,Math.abs(y(x.a)-y(x.b)));
+  const col=x.t?'var(--main)':(x.v>=0?'var(--light)':'var(--warn)');
+  s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="3" fill="${col}" data-tip="${x.l.replace('|',' ').replace('- ','')}: ${x.t?fm(x.v):sg(x.v)} млн грн"/>`;
+  s+=`<text x="${x0+w/2}" y="${top-5}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${x.t?fm(x.v,0):sg(x.v,0)}</text>`;
+  const[l1,l2]=x.l.split('|');
+  s+=`<text x="${x0+w/2}" y="${H-Bm+16}" text-anchor="middle">${l1}</text><text x="${x0+w/2}" y="${H-Bm+30}" text-anchor="middle">${l2}</text>`;
+  if(i<n-1&&!bars[i+1].t){s+=`<line x1="${x0+w}" x2="${x0+bw}" y1="${y(x.b)}" y2="${y(x.b)}" stroke="var(--mut)" stroke-dasharray="3 3"/>`}});
+ svg.innerHTML=s;
+ $('simnote').textContent='Міст від валового прибутку 2026 року (1 150,5 млн грн) до 2027 року: зелено-блакитні кроки додають прибуток, коралові забирають. Обсяг включає тренд −1,55%, реакцію на прайс і на знижку (+1,86% на 1 п.п.).';
+}
+function wh(m){
+ const risk=o=>o<.3?['високий','var(--warn)']:o<.45?['середній','#c98a1b']:['низький','#2e8b57'];
+ $('simout').innerHTML=`<div style="overflow-x:auto"><table class="wt"><thead><tr><th>Склад</th><th class="n">Відстань</th><th class="n">Логістика, грн/кейс</th><th class="n">У сценарії</th><th class="n">Маржа</th><th class="n">У сценарії</th><th class="n">OTIF</th><th>Ризик сервісу</th></tr></thead><tbody>${m.wh.map(w=>{const[r,c]=risk(w.o);return`<tr><td>${w.n}</td><td class="n">${w.km} км</td><td class="n">${fm(w.lc,2)}</td><td class="n"><b>${fm(w.lc1,2)}</b></td><td class="n">${fm(w.m)}%</td><td class="n"><b style="color:${w.m1<w.m-0.05?'var(--warn)':'var(--main)'}">${fm(w.m1)}%</b></td><td class="n">${fm(w.o*100)}%</td><td><span class="pill" style="color:${c};border:1px solid ${c}">${r}</span></td></tr>`}).join('')}</tbody></table></div>`;
+ $('simnote').textContent='Маржа склада в сценарії = (ціна × зміна прайсу і знижки − собівартість × ріст − логістика × ріст) / виручка. База - середнє за 2024-2026 роки. Ризик сервісу за OTIF звичайного періоду: нижче 30% - високий, 30-45% - середній.';
+}
+function can(m,s){
+ const cap=1140.191+s.b,d27=1135.241*(1+s.g/100);
+ vbars($('simout'),[['2024',629.522],['2025',934.886],['2026',1135.241],[`2027 (+${s.g}%)`,d27]].map(([l,v],i)=>({l,bars:[{v,t:Math.round(v).toLocaleString('uk-UA'),c:i<3?'var(--main)':(d27>cap?'var(--warn)':'var(--light)'),hatch:i===3,tip:`${l}: ${Math.round(v).toLocaleString('uk-UA')} тис. кейсів`}]})),1600,{line:cap,lineLabel:`потужність ${s.b?'+ весняний запас ':''}- ${Math.round(cap).toLocaleString('uk-UA')} тис.`});
+ $('simnote').textContent=m.def>0?`Не вистачить ${fm(m.def,0)} тис. кейсів банок: це ~${fm(m.canRev)} млн грн виручки і ${fm(m.canGP)} млн грн валового прибутку. Навесні лінія CAN має ~440 тис. кейсів вільної потужності.`:'Весняного запасу достатньо: літній попит на банки покрито повністю.';
+}
+function lbl(s){$('spv').textContent=sg(s.p,0)+'%';$('sev').textContent=s.e?fm(-s.e):'0,0';$('sdv').textContent=`${fm(11.5+s.d)}% (${sg(s.d)} п.п.)`;$('scv').textContent=sg(s.c,0)+'%';$('slv').textContent=sg(s.l,0)+'%';$('sgv').textContent=sg(s.g,0)+'%';$('sbv').textContent=s.b+' тис. кейсів';$('skv').textContent=s.k>=60?'без обмеження':'до '+s.k+' днів';$('srv').textContent=s.r+'%'}
+function run(){const s=st(),m=model(s);lbl(s);kpis(m);view==='wf'?wf(m):view==='wh'?wh(m):can(m,s);$('simtag').textContent=preset?'':'власний сценарій';
+ document.querySelectorAll('#tsp button').forEach(b=>b.classList.toggle('on',b.dataset.v===preset));return{s,m}}
+Object.values(IDS).forEach(id=>$(id).addEventListener('input',()=>{preset='';run()}));
+$('sn').addEventListener('change',()=>{preset='';run()});
+$('tsp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preset=b.dataset.v;set(PR[preset]);run()});
+$('tsv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('tsv').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
+$('sxreset').onclick=()=>{preset='none';set(PR.none);run()};
+addEventListener('resize',()=>{if(view==='wf')run()});
+set(PR.none);run();
+}
+
+// navigation
+const deck=document.getElementById('deck'),sl=[...deck.children],cnt=document.getElementById('cnt'),prog=document.getElementById('prog');
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));sl[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});history.replaceState(null,'','#slide-'+(i+1))};
+const upd=()=>{const i=cur();cnt.textContent=(i+1)+' / '+sl.length;prog.style.width=((i+1)/sl.length*100)+'%'};
+deck.addEventListener('scroll',()=>{hide();upd()},{passive:true});
+document.getElementById('prev').onclick=()=>go(cur()-1);document.getElementById('next').onclick=()=>go(cur()+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur()+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}if(e.key==='Home')go(0);if(e.key==='End')go(sl.length-1)});
+const h=/^#slide-(\d+)$/.exec(location.hash);if(h)requestAnimationFrame(()=>sl[Math.min(+h[1],sl.length)-1].scrollIntoView({inline:'start'}));
+upd();
+}
+</script>
+</body>
+</html>

@@ -63,6 +63,10 @@
 
 **Python-версія** всього звіту - у ноутбуці [`notebooks/b2b_sales_analysis.ipynb`](notebooks/b2b_sales_analysis.ipynb): той самий текст, що у звіті (дані, очищення, 19 питань, висновки й рекомендації), і Python-код до кожного розділу - зведена таблиця, графіки, статистичні тести (t-тест Велча, z-тест, Манн-Уітні, кореляція Пірсона, поправка Бонферроні, DiD). Результати збігаються з BigQuery. [Відкрити в Google Colab](https://colab.research.google.com/github/IrynaSukhoverkhova/cchbc-sales-analysis/blob/main/notebooks/b2b_sales_analysis.ipynb)
 
+## Інтерактивна презентація
+
+[**Відкрити презентацію**](https://irynasukhoverkhova.github.io/cchbc-sales-analysis/) - 24 слайди з графіками, перемикачами й симулятором прибутку 2027 року. Гортаються стрілками ← → або кнопками внизу. Код сторінки - у папці [`docs/`](docs/index.html).
+
 ## Інтерактивний дашборд у Tableau Public
 
 [**Відкрити дашборд у Tableau Public**](https://public.tableau.com/app/profile/iryna.sukhoverkhova/viz/B2B-2024-2026/B2B-2024-2026)
@@ -91,6 +95,7 @@
 ├── sql/         # SQL-запити BigQuery: очищення та 19 бізнес-питань
 ├── notebooks/   # Python-ноутбук: ті самі 19 питань у pandas
 ├── charts/      # 20 графіків зі звіту
+├── docs/       # інтерактивна презентація (GitHub Pages)
 └── report/      # повний звіт (DOCX і PDF): дані, очищення, 19 питань, висновки, SQL
 ```
 
